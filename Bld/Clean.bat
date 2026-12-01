@@ -2,9 +2,25 @@
 @rem Setup the script.  This will save the current directory.
 @rem ----------------------------------------------------------------
 @echo off
-@echo Clean - Codev.Core
+@echo Clean - TimeCog (Sync)
 
 pushd %~dp0%
+
+@rem ----------------------------------------------------------------
+@rem Remove VS generated directories.
+@rem ----------------------------------------------------------------
+@if /I "%~1" == "all" (
+
+  pushd ..
+
+  FOR %%X IN (.vs) DO (
+
+    @if EXIST "%%X" rd /S /Q "%%X"
+  )
+
+  popd
+
+)
 
 
 @rem ----------------------------------------------------------------
